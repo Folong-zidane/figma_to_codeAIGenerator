@@ -1,0 +1,54 @@
+# Dockerfile.backend
+
+# Étape 1: Base Image - Utiliser une image Python complète pour la compilation
+FROM python:3.12-bookworm AS builder
+LABEL maintainer="AI-Assisted Framework"
+
+ENV PYTHONDONTWRITEBYTECODE 1
+ENV PYTHONUNBUFFERED 1
+# Augmenter le timeout de pip de manière globale pour cette image
+ENV PIP_DEFAULT_TIMEOUT=300
+
+WORKDIR /app
+
+# Installer les dépendances de build nécessaires
+RUN apt-get update && apt-get install -y --no-install-recommends build-essential
+
+# Copier uniquement le fichier de dépendances
+COPY requirements.txt .
+
+# Créer un environnement virtuel et l'activer
+RUN python -m venv /opt/venv
+ENV PATH="/opt/venv/bin:$PATH"
+
+# Installer les dépendances dans l'environnement virtuel
+# Cette étape est maintenant beaucoup plus fiable grâce à l'index CPU
+RUN pip install --no-cache-dir -r requirements.txt
+
+
+# --- Étape 2: Runner ---
+# Utiliser une image slim pour une taille finale réduite
+FROM python:3.12-slim-bookworm
+
+# Ne pas écrire de fichiers .pyc
+ENV PYTHONDONTWRITEBYTECODE 1
+ENV PYTHONUNBUFFERED 1
+
+# Copier l'environnement virtuel depuis l'étape de build
+COPY --from=builder /opt/venv /opt/venv
+
+# Activer l'environnement virtuel pour les commandes suivantes
+ENV PATH="/opt/venv/bin:$PATH"
+
+# Définir le répertoire de travail
+WORKDIR /app
+
+# Copier le code de l'application
+COPY backend/ ./backend
+COPY scripts/ ./scripts
+
+# Exposer le port
+EXPOSE 5000
+
+# Commande de démarrage avec Gunicorn
+CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "2", "backend.main:app"]

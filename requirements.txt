@@ -1,0 +1,32 @@
+
+
+# Fichier: requirements.txt
+
+# Frameworks Backend
+fastapi
+uvicorn[standard]  # Serveur pour FastAPI, [standard] inclut les dépendances recommandées
+flask             # Présent dans vos dépendances, même si main.py est FastAPI
+flask-cors        # Probablement utilisé avec Flask
+
+# Frameworks IA & Machine Learning
+langchain
+langchain-community
+langchain-anthropic
+langchain-openai
+openai
+transformers
+torch
+sentence-transformers
+onnx
+onnxruntime
+accelerate
+
+# Base de données vectorielle
+chromadb
+
+# Utilitaires
+python-dotenv
+requests
+requests-toolbelt
+beautifulsoup4
+coloredlogs

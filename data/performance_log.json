@@ -1,0 +1,111 @@
+{
+  "agents": {
+    "architect": {
+      "file_io_static_analysis": {
+        "executions": 1,
+        "successes": 1,
+        "total_time": 7.011331081390381,
+        "success_rate": 1.0,
+        "avg_time": 7.011331081390381
+      },
+      "general": {
+        "executions": 755,
+        "successes": 316,
+        "total_time": 7307.765847444534,
+        "success_rate": 0.4185430463576159,
+        "avg_time": 9.679160062840444
+      }
+    },
+    "context_analyzer": {
+      "file_io_static_analysis": {
+        "executions": 5,
+        "successes": 1,
+        "total_time": 11.299600601196289,
+        "success_rate": 0.2,
+        "avg_time": 2.259920120239258
+      },
+      "code_generation_figma_analysis_file_io_git_navigation_setup_react_native_static_analysis_tailwind_css_testing_typescript": {
+        "executions": 1,
+        "successes": 0,
+        "total_time": 0.0016772747039794922,
+        "success_rate": 0.0,
+        "avg_time": 0.0016772747039794922
+      }
+    },
+    "vision": {
+      "code_generation_figma_analysis_file_io_git_navigation_setup_react_native_static_analysis_tailwind_css_testing_typescript": {
+        "executions": 1,
+        "successes": 1,
+        "total_time": 101.1793360710144,
+        "success_rate": 1.0,
+        "avg_time": 101.1793360710144
+      },
+      "code_generation_figma_analysis_file_io_git_json_manipulation_navigation_setup_react_native_tailwind_css_testing_typescript": {
+        "executions": 1,
+        "successes": 1,
+        "total_time": 59.55724477767944,
+        "success_rate": 1.0,
+        "avg_time": 59.55724477767944
+      },
+      "code_generation_figma_analysis_file_io_git_react_native_react_navigation_static_analysis_tailwind_css_testing_typescript": {
+        "executions": 1,
+        "successes": 1,
+        "total_time": 57.78207039833069,
+        "success_rate": 1.0,
+        "avg_time": 57.78207039833069
+      },
+      "general": {
+        "executions": 31,
+        "successes": 28,
+        "total_time": 3054.670687198639,
+        "success_rate": 0.9032258064516129,
+        "avg_time": 98.5377641031819
+      }
+    },
+    "quality": {
+      "general": {
+        "executions": 13,
+        "successes": 0,
+        "total_time": 12.048998832702637,
+        "success_rate": 0.0,
+        "avg_time": 0.926846064054049
+      }
+    },
+    "security_agent": {
+      "general": {
+        "executions": 12,
+        "successes": 4,
+        "total_time": 12.297104597091675,
+        "success_rate": 0.3333333333333333,
+        "avg_time": 1.0247587164243062
+      }
+    },
+    "testing_agent": {
+      "general": {
+        "executions": 1,
+        "successes": 0,
+        "total_time": 3.0145862102508545,
+        "success_rate": 0.0,
+        "avg_time": 3.0145862102508545
+      }
+    },
+    "documentation_agent": {
+      "general": {
+        "executions": 2,
+        "successes": 1,
+        "total_time": 3.5555968284606934,
+        "success_rate": 0.5,
+        "avg_time": 1.7777984142303467
+      }
+    },
+    "routing_agent": {
+      "general": {
+        "executions": 8,
+        "successes": 0,
+        "total_time": 0.06522750854492188,
+        "success_rate": 0.0,
+        "avg_time": 0.008153438568115234
+      }
+    }
+  }
+}

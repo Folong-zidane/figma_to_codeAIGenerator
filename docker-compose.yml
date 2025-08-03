@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    ports:
+      - "5000:5000"
+    volumes:
+      - chroma_data:/app/chroma_db
+      - ./projects:/app/projects 
+    env_file:
+      - .env
+    # Le backend dépend maintenant du service d'embedding
+    depends_on:
+      - embedding-service
+    restart: unless-stopped
+    command: gunicorn --bind 0.0.0.0:5000 --workers 2 "backend.main:app"
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    restart: unless-stopped
+    command: npm start
+
+  embedding-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.embedding
+    # Pas besoin d'exposer de port à l'hôte, la communication est interne à Docker
+    restart: unless-stopped
+    # Vous pouvez limiter les ressources si nécessaire
+    deploy:
+      resources:
+        limits:
+          memory: 4G
+          cpus: '1.5'
+
+volumes:
+  chroma_data:
+    driver: local

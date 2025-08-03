@@ -1,0 +1,61 @@
+{
+  "apis": [
+    {
+      "id": "claude-haiku-1",
+      "name": "Claude Haiku (Principal)",
+      "provider": "anthropic",
+      "apiKey": "VOTRE_CLE_CLAUDE_1",
+      "model": "claude-3-haiku-20240307",
+      "enabled": true,
+      "priority": 1,
+      "maxTokens": 4000,
+      "temperature": 0.7
+    },
+    {
+      "id": "claude-haiku-2",
+      "name": "Claude Haiku (Backup)",
+      "provider": "anthropic",
+      "apiKey": "VOTRE_CLE_CLAUDE_2",
+      "model": "claude-3-haiku-20240307",
+      "enabled": true,
+      "priority": 2,
+      "maxTokens": 4000,
+      "temperature": 0.7
+    },
+    {
+      "id": "gemini-pro-1",
+      "name": "Gemini 1.5 Pro",
+      "provider": "google",
+      "apiKey": "VOTRE_CLE_GEMINI",
+      "model": "gemini-1.5-pro",
+      "enabled": true,
+      "priority": 1,
+      "maxTokens": 8000,
+      "temperature": 0.7
+    },
+    {
+      "id": "gpt-4o-mini-1",
+      "name": "GPT-4o mini",
+      "provider": "openai",
+      "apiKey": "VOTRE_CLE_OPENAI",
+      "model": "gpt-4o-mini",
+      "enabled": false,
+      "priority": 1,
+      "maxTokens": 4000,
+      "temperature": 0.7
+    }
+  ],
+  "fileSystem": {
+    "basePath": ".",
+    "allowedExtensions": [
+      ".js", ".jsx", ".ts", ".tsx", ".py", ".html", ".css", ".scss", ".json", ".md", ".txt", ".sh", ".yml", ".yaml", "Dockerfile"
+    ],
+    "maxFileSize": 10485760
+  },
+  "ai": {
+    "defaultProvider": "anthropic",
+    "maxRetries": 3,
+    "timeout": 60000,
+    "rotationThreshold": 95
+  }
+}

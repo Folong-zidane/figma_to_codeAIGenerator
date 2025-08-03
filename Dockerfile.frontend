@@ -1,0 +1,37 @@
+# Dockerfile.frontend
+
+# --- Étape 1: Builder ---
+FROM node:20-alpine AS builder
+LABEL maintainer="AI-Assisted Framework"
+
+WORKDIR /app
+
+# Copier les fichiers de dépendances
+COPY package.json package-lock.json ./
+
+# Installer les dépendances
+RUN npm install
+
+# Copier tout le code source de l'application
+COPY . .
+
+# Construire l'application de production
+RUN npm run build
+
+
+# --- Étape 2: Runner ---
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Copier uniquement les fichiers nécessaires depuis l'étape "builder"
+COPY --from=builder /app/package.json .
+COPY --from=builder /app/next.config.js .
+COPY --from=builder /app/public ./public
+COPY --from=builder /app/.next ./.next
+COPY --from=builder /app/node_modules ./node_modules
+
+EXPOSE 3000
+
+# Commande pour démarrer le serveur de production Next.js
+CMD ["npm", "start"]

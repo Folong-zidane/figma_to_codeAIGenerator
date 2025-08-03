@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produits Vestimentaires</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="main.js"></script>
+</head>
+<body>
+    <header class="header">
+        <h1>Boutique en ligne de vêtements</h1>
+        <nav class="navbar">
+            <ul>
+                <li><a href="#home">Accueil</a></li>
+                <li><a href="#men">Hommes</a></li>
+                <li><a href="#women">Femmes</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero-section">
+        <h2>Bienvenue sur notre boutique en ligne de vêtements</h2>
+        <p>Explorez nos collections exclusives pour hommes et femmes.</p>
+    </section>
+
+    <section id="men" class="products-section">
+        <h2>Hommes</h2>
+        <div class="product-item">
+            <img src="images/man1.jpg" alt="Veste manteau homme">
+            <h3>Veste manteau homme</h3>
+            <p>Prix : 99.99€</p>
+            <button class="add-to-cart">Ajouter au panier</button>
+        </div>
+        <div class="product-item">
+            <img src="images/man2.jpg" alt="Chaussures de sport homme">
+            <h3>Chaussures de sport homme</h3>
+            <p>Prix : 59.99€</p>
+            <button class="add-to-cart">Ajouter au panier</button>
+        </div>
+    </section>
+
+    <section id="women" class="products-section">
+        <h2>Femmes</h2>
+        <div class="product-item">
+            <img src="images/woman1.jpg" alt="Robe longue femme">
+            <h3>Robe longue femme</h3>
+            <p>Prix : 79.99€</p>
+            <button class="add-to-cart">Ajouter au panier</button>
+        </div>
+        <div class="product-item">
+            <img src="images/woman2.jpg" alt="Sac à main femme">
+            <h3>Sac à main femme</h3>
+            <p>Prix : 49.99€</p>
+            <button class="add-to-cart">Ajouter au panier</button>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <h2>Contactez-nous</h2>
+        <form id="contact-form" action="#" method="post">
+            <label for="name">Nom:</label>
+            <input type="text" id="name" name="name" required><br><br>
+            
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required><br><br>
+            
+            <label for="message">Message:</label>
+            <textarea id="message" name="message" rows="4" cols="50" required></textarea><br><br>
+            
+            <button type="submit">Envoyer</button>
+        </form>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2023 Boutique en ligne de vêtements. Tous droits réservés.</p>
+    </footer>
+</body>
+</html>

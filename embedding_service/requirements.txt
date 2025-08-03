@@ -1,0 +1,27 @@
+# --- embedding_service/requirements.txt ---
+
+# Framework & Serving
+# Pour créer et servir l'API du microservice
+Flask
+Flask-Cors
+gunicorn
+python-dotenv
+
+# Core ML/Embedding Libraries
+# Pour charger les modèles et générer les embeddings
+torch
+transformers
+sentence-transformers
+onnxruntime
+onnx
+
+# Vector Database
+# Pour stocker et rechercher les embeddings
+chromadb
+
+# Utilities & High-level Frameworks
+# Pour la validation de données et la simplification des workflows IA
+pydantic
+langchain
+langchain-community
+langchain-huggingface

@@ -1,0 +1,32 @@
+# Flask and Web Server
+flask
+flask_cors
+uvicorn
+werkzeug
+gunicorn
+
+# AI & Machine Learning
+langchain
+langchain-core
+langchain-text-splitters
+langchain-community
+openai
+anthropic
+posthog
+huggingface_hub
+tokenizers
+transformers
+sentence-transformers
+onnxruntime
+
+# Vector Database
+chromadb
+hnswlib
+
+# Utilities
+python-dotenv
+pydantic
+numpy
+requests
+beautifulsoup4
+unstructured
